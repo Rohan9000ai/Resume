@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rohanud-Din — IT Student &amp; Software Developer</title>
+<meta name="description" content="Portfolio resume of Rohan Ud Din, BS Information Technology student and software developer based in Lahore, Pakistan." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Bootstrap (grid / nav collapse / utilities only — visual design is custom) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Custom -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient glow orbs (parallax) -->
+<div class="orb-field" aria-hidden="true">
+  <div class="orb orb-cyan" data-speed="0.15"></div>
+  <div class="orb orb-violet" data-speed="0.28"></div>
+  <div class="orb orb-pink" data-speed="0.08"></div>
+</div>
+
+<!-- Cursor spotlight -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg fixed-top custom-nav" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#top">
+      <span class="brand-mark">RD</span><span class="brand-dot">.</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="toggler-bar"></span>
+      <span class="toggler-bar"></span>
+      <span class="toggler-bar"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#about" data-nav>About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills" data-nav>Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects" data-nav>Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#experience" data-nav>Experience</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education" data-nav>Education</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="btn btn-nav-cta magnetic" href="#contact">
+            <i class="bi bi-arrow-up-right"></i> Contact
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow-line" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6" data-reveal data-reveal-dir="left">
+        <p class="eyebrow"><span class="eyebrow-blink"></span>// available for work</p>
+        <h1 class="hero-title">
+          <span class="line-1 gradient-text">Rohan Ud Din</span>
+        </h1>
+        <p class="hero-role">IT Student <span class="hero-role-sep">&amp;</span> <span class="glow-word">Software Developer</span></p>
+        <p class="hero-summary">
+          BS Information Technology student at UMT with a solid foundation in software
+          development, OOP and relational databases — building clean, functional desktop
+          and web applications with Python, Flask and SQL.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary-glow magnetic">View Projects</a>
+          <a href="Rohan_Ud_Din_Resume.pdf" download class="btn btn-outline-ghost magnetic">
+            <i class="bi bi-download"></i> Download Résumé
+          </a>
+        </div>
+        <ul class="hero-contact">
+          <li><a href="mailto:rohanuddin066@gmail.com"><i class="bi bi-envelope"></i> rohanuddin066@gmail.com</a></li>
+          <li><a href="https://github.com/Rohan9000ai" target="_blank" rel="noopener"><i class="bi bi-github"></i> github.com/Rohan9000ai</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-6" data-reveal data-reveal-dir="right" data-reveal-delay="1">
+        <div class="terminal-card">
+          <div class="terminal-glow" aria-hidden="true"></div>
+          <div class="terminal-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="terminal-title">profile.js</span>
+          </div>
+          <pre class="terminal-body"><code id="typewriterTarget"></code><span class="caret" id="typewriterCaret">&nbsp;</span></pre>
+          <div class="terminal-footer">
+            <span class="run-dot"></span> compiled successfully
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll to about section">
+    <span></span>
+  </a>
+</header>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <p class="section-eyebrow" data-reveal>// about</p>
+    <h2 class="section-title" data-reveal>Professional Summary</h2>
+    <div class="row gy-5 mt-2">
+      <div class="col-lg-7" data-reveal data-reveal-dir="left">
+        <p class="lead-text">
+          Motivated BS Information Technology student <em> 2 Years Experience in coding <em></em> at the
+          University of Management &amp; Technology, with a strong foundation in software
+          development, object-oriented programming and relational databases.
+        </p>
+        <p class="body-text">
+          Experienced in building desktop and web applications with Python, Tkinter and
+          SQLite3 — from schema design to a fully working GUI. Currently working as a
+          <strong>Web Developer</strong> at Tech Nexus, building responsive websites and
+          web applications. Passionate about software engineering and currently seeking
+          entry-level software / app development opportunities where I can keep learning
+          and shipping.
+        </p>
+      </div>
+      <div class="col-lg-5" data-reveal data-reveal-dir="right" data-reveal-delay="1">
+        <div class="fact-grid">        
+          <div class="fact-card">
+            <span class="fact-num">ENGLISH  /  URDU </span>
+            <span class="fact-label">Languages</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <p class="section-eyebrow" data-reveal>// skills</p>
+    <h2 class="section-title" data-reveal>Technical Toolkit</h2>
+    <p class="section-sub" data-reveal>Languages, frameworks and tools I use to build things.</p>
+
+    <div class="skills-wrap mt-4">
+      <div class="skill-group" data-reveal>
+        <h3 class="skill-group-title"><i class="bi bi-code-slash"></i> Languages</h3>
+        <div class="chip-row">
+          <span class="chip">Python</span>
+          <span class="chip">C++</span>
+          <span class="chip">Dart</span>
+          <span class="chip">PHP</span>
+          <span class="chip">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="skill-group" data-reveal data-reveal-delay="1">
+        <h3 class="skill-group-title"><i class="bi bi-window-stack"></i> Web &amp; Frameworks</h3>
+        <div class="chip-row">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">Flask</span>
+          <span class="chip">Tkinter</span>
+          <span class="chip">Bootstrap</span>
+        </div>
+      </div>
+
+      <div class="skill-group" data-reveal>
+        <h3 class="skill-group-title"><i class="bi bi-database"></i> Databases</h3>
+        <div class="chip-row">
+          <span class="chip">SQLite3</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">DB Design</span>
+        </div>
+      </div>
+
+      <div class="skill-group" data-reveal data-reveal-delay="1">
+        <h3 class="skill-group-title"><i class="bi bi-tools"></i> Libraries &amp; Tools</h3>
+        <div class="chip-row">
+          <span class="chip">NumPy</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">BeautifulSoup</span>
+          <span class="chip">Git / GitHub</span>
+          <span class="chip">VS Code</span>
+        </div>
+      </div>
+
+      <div class="skill-group" data-reveal>
+        <h3 class="skill-group-title"><i class="bi bi-diagram-3"></i> Core Concepts</h3>
+        <div class="chip-row">
+          <span class="chip">Data Structures (C++)</span>
+          <span class="chip">OOP</span>
+          <span class="chip">Web Scraping &amp; SQL</span>
+          <span class="chip">E-commerce Development</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="container">
+    <p class="section-eyebrow" data-reveal>// projects</p>
+    <h2 class="section-title" data-reveal>Featured Work</h2>
+
+    <!-- Project 1: Gym Workout Planner -->
+    <div class="project-card mt-4" data-reveal>
+      <div class="row g-0">
+        <div class="col-lg-5 project-visual">
+          <div class="project-visual-inner">
+            <i class="bi bi-clipboard2-pulse"></i>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Tkinter</span>
+              <span class="tag">SQLite3</span>
+            </div>
+            <h3 class="project-title">Gym Workout Planner Application</h3>
+            <p class="project-desc">
+              A full-featured desktop application for customized workout management
+              and exercise tracking, built end-to-end — from database schema to interface.
+            </p>
+            <ul class="project-list">
+              <li>Designed and engineered a desktop app for workout management and exercise tracking</li>
+              <li>Built an interactive GUI with Python Tkinter for smooth user interactions</li>
+              <li>Implemented an SQLite3 relational database with automated schema design, CRUD operations and data persistence</li>
+            </ul>
+            <a href="https://github.com/Rohan9000ai/Workout-Planner-Project-OSSD" target="_blank" rel="noopener" class="project-link">
+              <i class="bi bi-github"></i> View on GitHub <i class="bi bi-arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: POS System -->
+    <div class="project-card mt-4" data-reveal>
+      <div class="row g-0">
+        <div class="col-lg-5 project-visual">
+          <div class="project-visual-inner">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Tkinter</span>
+              <span class="tag">SQLite3</span>
+              <span class="tag">Inventory</span>
+            </div>
+            <h3 class="project-title">Point of Sale (POS) System (Private on GitHub)</h3>
+            <p class="project-desc">
+              A comprehensive POS desktop application for retail and inventory management
+              with real-time billing, stock tracking, and sales reporting.
+            </p>
+            <ul class="project-list">
+              <li>Developed a full-featured POS system with user-friendly GUI using Python Tkinter</li>
+              <li>Integrated SQLite3 database for product management, customer records, and transaction history</li>
+              <li>Implemented real-time inventory tracking, automatic stock updates, and sales report generation</li>
+              <li>Built invoice generation and receipt printing functionality</li>
+            </ul>
+            <a href="https://github.com/Rohan9000ai/POS_System" target="_blank" rel="noopener" class="project-link">
+              <i class="bi bi-github"></i> View on GitHub <i class="bi bi-arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3: Shoes E-commerce Website -->
+    <div class="project-card mt-4" data-reveal>
+      <div class="row g-0">
+        <div class="col-lg-5 project-visual">
+          <div class="project-visual-inner">
+            <i class="bi bi-bag-heart"></i>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Bootstrap</span>
+              <span class="tag">PHP</span>
+            </div>
+            <h3 class="project-title">Shoes E-commerce Website</h3>
+            <p class="project-desc">
+              A fully responsive e-commerce website for shoes with product listings,
+              shopping cart, and checkout functionality. Currently in development.
+            </p>
+            <ul class="project-list">
+              <li>Designed and developed a responsive e-commerce platform for shoes with modern UI/UX</li>
+              <li>Implemented product catalog with categories, search, and filter functionality</li>
+              <li>Built shopping cart system with add/remove items and quantity management</li>
+              <li>Integrated secure checkout process and order confirmation system</li>
+              <li>Working on user authentication and payment gateway integration</li>
+            </ul>
+            <a href="#" target="_blank" rel="noopener" class="project-link">
+              <i class="bi bi-globe"></i> Live Demo <i class="bi bi-arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section section-alt" id="experience">
+  <div class="container">
+    <p class="section-eyebrow" data-reveal>// experience</p>
+    <h2 class="section-title" data-reveal>Work Experience</h2>
+
+    <div class="timeline mt-4">
+      <!-- Experience 1: Web Developer at Tech Nexus -->
+      <div class="timeline-item" data-reveal>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-head">
+            <h3 class="timeline-title">Web Developer</h3>
+            <span class="timeline-period">3 Months</span>
+          </div>
+          <p class="timeline-org">Tech Nexus — Lahore, Pakistan</p>
+          <ul class="timeline-list">
+            <li>Developed and maintained responsive websites and web applications using HTML5, CSS3, JavaScript, and Bootstrap</li>
+            <li>Collaborated with cross-functional teams to deliver 5+ client projects on time with high quality standards</li>
+            <li>Built custom PHP-based features and integrated third-party APIs for enhanced functionality</li>
+            <li>Optimized website performance, achieving 30% faster load times through code optimization and best practices</li>
+            <li>Worked on e-commerce websites including product catalog, shopping cart, and payment integration</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Experience 2: Data Entry Operator -->
+      <div class="timeline-item" data-reveal>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-head">
+            <h3 class="timeline-title">Data Entry Operator</h3>
+            <span class="timeline-period">2 Months</span>
+          </div>
+          <p class="timeline-org">Digital Record Management</p>
+          <ul class="timeline-list">
+            <li>Managed and input high-volume records into digital database systems with 100% accuracy and strict data integrity</li>
+            <li>Maintained systematic logs, streamlined entry procedures and enhanced organizational efficiency</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="section" id="education">
+  <div class="container">
+    <p class="section-eyebrow" data-reveal>// education</p>
+    <h2 class="section-title" data-reveal>Education</h2>
+
+    <div class="edu-card mt-4" data-reveal>
+      <div class="edu-icon"><i class="bi bi-mortarboard"></i></div>
+      <div class="edu-body">
+        <h3 class="edu-title">BS Information Technology</h3>
+        <p class="edu-school">University of Management &amp; Technology (UMT)</p>
+        <div class="edu-meta">
+          <span><i class="bi bi-bar-chart"></i> 2 Year Experience in coding</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <p class="section-eyebrow" data-reveal>// contact</p>
+    <h2 class="section-title" data-reveal>Let's build <span class="gradient-text">something.</span></h2>
+    <p class="section-sub" data-reveal>
+      Open to entry-level software &amp; app development opportunities — reach out any time.
+    </p>
+
+    <div class="contact-grid mt-5">
+      <a href="mailto:rohanuddin066@gmail.com" class="contact-card" data-reveal>
+        <i class="bi bi-envelope"></i>
+        <span class="contact-label">Email</span>
+        <span class="contact-value">rohanuddin066@gmail.com</span>
+      </a>
+      <a href="tel:03240933010" class="contact-card" data-reveal data-reveal-delay="1">
+        <i class="bi bi-telephone"></i>
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">0324-0933010</span>
+      </a>
+      <a href="https://github.com/Rohan9000ai" target="_blank" rel="noopener" class="contact-card" data-reveal>
+        <i class="bi bi-github"></i>
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">Rohan9000ai</span>
+      </a>
+      <div class="contact-card contact-card-static" data-reveal data-reveal-delay="1">
+        <i class="bi bi-geo-alt"></i>
+        <span class="contact-label">Location</span>
+        <span class="contact-value">Lahore, Pakistan</span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Rohan Ud Din. Built with care.</p>
+      <button class="btn-top" id="backToTop" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+      </button>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
